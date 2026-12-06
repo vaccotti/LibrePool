@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:5173 e ingresa con:
+Abrí http://localhost:5173 para ver la portada. Entrá en **Panel demo** con estas credenciales:
 
 | Correo             | Contraseña | Código 2FA |
 | ------------------ | ---------- | ---------- |
@@ -72,7 +72,7 @@ docs/                      Guías para mineros
 - [ ] Backend real: autenticación, cuentas y persistencia de mineros.
 - [ ] Estadísticas reales del pool vía API del servidor Stratum.
 - [ ] Guías de conexión por modelo de equipo.
-- [ ] Modo oscuro y diseño adaptable a móviles.
+- [x] Portada pública en modo oscuro y adaptable a móviles.
 - [ ] Traducción al portugués e inglés.
 
 ## Contribuir

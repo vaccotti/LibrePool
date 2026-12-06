@@ -47,7 +47,7 @@ Abre http://localhost:5173. En modo demo el acceso es `user@example.com` / `pass
 
 ## Reportar vulnerabilidades
 
-No abras un issue público: escribe a hola@librepool.xyz.
+No abras un issue público: escribe a hola@thehomemining.club.
 
 ## Licencia de las contribuciones
 

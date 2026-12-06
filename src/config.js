@@ -32,7 +32,7 @@ export const LOGO_URL =
 
 export const LINKS = {
   website: 'https://thehomemining.club',
-  email: 'hola@librepool.xyz',
+  email: 'hola@thehomemining.club',
   telegram: 'https://t.me/librepool',
   repository: 'https://github.com/vaccotti/LibrePool',
   issues: 'https://github.com/vaccotti/LibrePool/issues',

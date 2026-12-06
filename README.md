@@ -83,7 +83,7 @@ docs/                      Guías para mineros
 
 - Web: https://thehomemining.club
 - Telegram: https://t.me/librepool
-- Correo: hola@librepool.xyz
+- Correo: hola@thehomemining.club
 
 ## Licencia
 

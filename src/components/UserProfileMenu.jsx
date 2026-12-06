@@ -377,7 +377,7 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
           <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>
             Correo Electrónico
           </h4>
-          <p style={{ fontSize: '12px', color: '#666' }}>hola@librepool.xyz</p>
+          <p style={{ fontSize: '12px', color: '#666' }}>{LINKS.email}</p>
         </div>
       </a>
 
@@ -385,7 +385,7 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
         <div style={iconStyle}>🌐</div> {/* Icono genérico para web */}
         <div>
           <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>Sitio Web</h4>
-          <p style={{ fontSize: '12px', color: '#666' }}>www.librepool.xyz</p>
+          <p style={{ fontSize: '12px', color: '#666' }}>{new URL(LINKS.website).host}</p>
         </div>
       </a>
 

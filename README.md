@@ -81,7 +81,7 @@ docs/                      Guías para mineros
 
 ## Comunidad
 
-- Web: https://www.librepool.xyz
+- Web: https://thehomemining.club
 - Telegram: https://t.me/librepool
 - Correo: hola@librepool.xyz
 

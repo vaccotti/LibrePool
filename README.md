@@ -83,7 +83,7 @@ docs/                      Guías para mineros
 
 - Web: https://thehomemining.club
 - Telegram: https://t.me/librepool
-- Correo: hola@thehomemining.club
+- Reportar una vulnerabilidad: [reporte privado en GitHub](https://github.com/vaccotti/LibrePool/security/advisories/new) (ver [SECURITY.md](SECURITY.md))
 
 ## Licencia
 

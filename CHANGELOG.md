@@ -25,6 +25,7 @@
 
 ### Agregado
 
+- Licencia GNU AGPL v3.0 o posterior.
 - ESLint, Prettier, Vitest y Testing Library, con tests de utilidades y del flujo de acceso.
 - CI en GitHub Actions (lint, formato, tests y build), Dependabot, plantillas de issues y PR.
 - README, guía de contribución, código de conducta y guía para conectar mineros.

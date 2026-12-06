@@ -84,3 +84,9 @@ docs/                      Guías para mineros
 - Web: https://www.librepool.xyz
 - Telegram: https://t.me/librepool
 - Correo: hola@librepool.xyz
+
+## Licencia
+
+LibrePool es software libre bajo la licencia [GNU AGPL v3.0 o posterior](LICENSE).
+
+Puedes usarlo, estudiarlo, modificarlo y redistribuirlo. Si publicas una versión modificada, también si la ofreces como servicio web, debes compartir su código fuente con la misma licencia. Así las mejoras vuelven siempre a la comunidad.

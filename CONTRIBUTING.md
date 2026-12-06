@@ -48,3 +48,7 @@ Abre http://localhost:5173. En modo demo el acceso es `user@example.com` / `pass
 ## Reportar vulnerabilidades
 
 No abras un issue público: escribe a hola@librepool.xyz.
+
+## Licencia de las contribuciones
+
+Al enviar un Pull Request aceptas que tu contribución se publique bajo la misma licencia del proyecto, [GNU AGPL v3.0 o posterior](LICENSE).

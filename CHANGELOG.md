@@ -2,6 +2,16 @@
 
 ## [Sin publicar]
 
+### Seguridad
+
+- El botón "Continuar con Google" daba acceso sin contraseña ni 2FA, incluso con el modo demo apagado. Ahora solo existe en modo demo y pasa por la verificación 2FA.
+- El modo demo falla cerrado: en producción está apagado salvo `VITE_DEMO_MODE=true`, las credenciales demo solo funcionan en ese modo y se eliminan del JavaScript publicado.
+- El perfil ya no muestra el 2FA como "Activada" cuando no protege la cuenta.
+- El cambio de contraseña exige la contraseña actual, un mínimo de 8 caracteres y que sea distinta.
+- El avatar solo acepta PNG, JPG, WebP o GIF de hasta 2 MB (se rechaza SVG).
+- El logo se sirve desde el propio sitio (`public/logo.png`) en lugar de un servicio de terceros.
+- Se eliminaron registros en consola de datos del perfil.
+
 ### Corregido
 
 - La CI fallaba en Node 20: Vitest 5 y jsdom 31 requieren Node 22 o superior. Se quitó Node 20 de la matriz y se actualizó `engines`.

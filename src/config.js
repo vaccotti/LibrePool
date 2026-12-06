@@ -31,9 +31,9 @@ export const LOGO_URL =
   'https://4tsix0yujj.ufs.sh/f/2vMRHqOYUHc0TYRR4v5OC5NA8gnBVpXH1xYGvSUuPebwsFoR';
 
 export const LINKS = {
-  website: 'https://www.librepool.xyz',
-  email: 'hola@librepool.xyz',
+  website: 'https://thehomemining.club',
   telegram: 'https://t.me/librepool',
   repository: 'https://github.com/vaccotti/LibrePool',
   issues: 'https://github.com/vaccotti/LibrePool/issues',
+  securityReport: 'https://github.com/vaccotti/LibrePool/security/advisories/new',
 };

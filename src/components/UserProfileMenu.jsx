@@ -371,21 +371,11 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
     <div>
       <h3 style={{ marginBottom: '20px', fontSize: '16px', color: '#333' }}>Contacto y Soporte</h3>
 
-      <a href={`mailto:${LINKS.email}`} style={contactItemStyle}>
-        <div style={iconStyle}>✉️</div>
-        <div>
-          <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>
-            Correo Electrónico
-          </h4>
-          <p style={{ fontSize: '12px', color: '#666' }}>hola@librepool.xyz</p>
-        </div>
-      </a>
-
       <a href={LINKS.website} target="_blank" rel="noopener noreferrer" style={contactItemStyle}>
         <div style={iconStyle}>🌐</div> {/* Icono genérico para web */}
         <div>
           <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>Sitio Web</h4>
-          <p style={{ fontSize: '12px', color: '#666' }}>www.librepool.xyz</p>
+          <p style={{ fontSize: '12px', color: '#666' }}>{new URL(LINKS.website).host}</p>
         </div>
       </a>
 
@@ -404,6 +394,21 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
             Reportar Problemas
           </h4>
           <p style={{ fontSize: '12px', color: '#666' }}>GitHub Issues</p>
+        </div>
+      </a>
+
+      <a
+        href={LINKS.securityReport}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={contactItemStyle}
+      >
+        <div style={iconStyle}>🔒</div>
+        <div>
+          <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>
+            Reportar una Vulnerabilidad
+          </h4>
+          <p style={{ fontSize: '12px', color: '#666' }}>Reporte privado en GitHub</p>
         </div>
       </a>
 

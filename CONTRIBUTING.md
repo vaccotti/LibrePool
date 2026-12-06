@@ -47,7 +47,7 @@ Abre http://localhost:5173. En modo demo el acceso es `user@example.com` / `pass
 
 ## Reportar vulnerabilidades
 
-No abras un issue público: escribe a hola@librepool.xyz.
+No abras un issue público: usa el [reporte privado de vulnerabilidades de GitHub](https://github.com/vaccotti/LibrePool/security/advisories/new). Más detalles en [SECURITY.md](SECURITY.md).
 
 ## Licencia de las contribuciones
 

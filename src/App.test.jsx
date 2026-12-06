@@ -39,4 +39,22 @@ describe('flujo de acceso (modo demo)', () => {
       await screen.findByText('Instrucciones de Conexión', {}, { timeout: 3000 }),
     ).toBeInTheDocument();
   });
+
+  it('el botón de Google (demo) también exige el código 2FA', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /Continuar con Google/ }));
+
+    const codeInput = await screen.findByLabelText(
+      /código de verificación/i,
+      {},
+      { timeout: 3000 },
+    );
+    expect(screen.queryByRole('button', { name: 'Mis Mineros' })).not.toBeInTheDocument();
+
+    await user.type(codeInput, '000000');
+    await user.click(screen.getByRole('button', { name: 'Verificar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Código incorrecto');
+    expect(screen.queryByRole('button', { name: 'Mis Mineros' })).not.toBeInTheDocument();
+  });
 });

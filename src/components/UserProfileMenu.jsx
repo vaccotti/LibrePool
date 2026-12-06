@@ -2,7 +2,18 @@ import { useState } from 'react';
 import ViabtcStyleCard from './ViabtcStyleCard';
 import ViabtcStyleButton from './ViabtcStyleButton';
 import TwoFactorSetup from './TwoFactorSetup';
-import { LINKS } from '../config';
+import { BACKEND_UNAVAILABLE_MESSAGE, DEMO_MODE, DEMO_USER, LINKS } from '../config';
+import {
+  AVATAR_ALLOWED_TYPES,
+  validateAvatarFile,
+  validatePasswordChange,
+} from '../utils/validation';
+
+const messageStyle = (isError) => ({
+  fontSize: '12px',
+  marginTop: '10px',
+  color: isError ? '#ff4d4f' : '#389e0d',
+});
 
 const UserProfileMenu = ({ user, onClose, onLogout }) => {
   const [activeSection, setActiveSection] = useState('profile');
@@ -18,7 +29,11 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
     confirm: '',
   });
   const [showTwoFactorSetup, setShowTwoFactorSetup] = useState(false);
-  const [has2FA, setHas2FA] = useState(user.has2FA || false);
+  // Fuera del modo demo no hay servidor que guarde el secreto TOTP, así que el 2FA
+  // no se puede activar de verdad: se muestra como no disponible en vez de "Activada".
+  const [has2FA, setHas2FA] = useState(DEMO_MODE && Boolean(user.has2FA));
+  const [passwordMessage, setPasswordMessage] = useState(null); // { text, isError }
+  const [avatarError, setAvatarError] = useState('');
 
   // URL del avatar de @peztresojos en X
   const founderAvatarUrl = 'https://unavatar.io/twitter/peztresojos'; // Usamos unavatar.io para obtener el avatar de X
@@ -27,35 +42,56 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
     'https://4tsix0yujj.ufs.sh/f/2vMRHqOYUHc0i6Wj79U3SvywDhA4KtNVcgeG7fQn92ZEUMjC';
 
   const handleProfileUpdate = () => {
-    // En producción: enviar datos al servidor
-    console.log('Actualizando perfil:', profileData);
+    // En producción: enviar datos al servidor (sin registrarlos en consola).
     setIsEditing(false);
   };
 
   const handlePasswordChange = () => {
-    // En producción: validar y enviar al servidor
-    if (password.new !== password.confirm) {
-      alert('Las contraseñas no coinciden');
+    if (!DEMO_MODE) {
+      setPasswordMessage({ text: BACKEND_UNAVAILABLE_MESSAGE, isError: true });
       return;
     }
 
-    console.log('Cambiando contraseña');
+    const error = validatePasswordChange({
+      current: password.current,
+      next: password.new,
+      confirm: password.confirm,
+    });
+    if (error) {
+      setPasswordMessage({ text: error, isError: true });
+      return;
+    }
+
+    // En modo demo la contraseña actual debe ser la del usuario demo.
+    // En producción esta comprobación la hace el servidor, nunca el navegador.
+    if (password.current !== DEMO_USER.password) {
+      setPasswordMessage({ text: 'La contraseña actual no es correcta.', isError: true });
+      return;
+    }
+
     setPassword({ current: '', new: '', confirm: '' });
+    setPasswordMessage({ text: 'Contraseña actualizada (demo: no se guarda).', isError: false });
   };
 
   const handleAvatarChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      // En producción: subir a servidor
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setProfileData({
-          ...profileData,
-          avatar: event.target.result,
-        });
-      };
-      reader.readAsDataURL(file);
+    const file = e.target.files?.[0];
+    e.target.value = ''; // Permite volver a elegir el mismo archivo tras un error
+    if (!file) return;
+
+    const error = validateAvatarFile(file);
+    if (error) {
+      setAvatarError(error);
+      return;
     }
+
+    setAvatarError('');
+    // En producción: subir al servidor, que debe volver a validar tipo y tamaño
+    // y servir el archivo desde otro dominio o con Content-Type fijo.
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      setProfileData((current) => ({ ...current, avatar: event.target.result }));
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleTwoFactorComplete = (_secret) => {
@@ -235,7 +271,7 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
         {isEditing && (
           <input
             type="file"
-            accept="image/*"
+            accept={AVATAR_ALLOWED_TYPES.join(',')}
             onChange={handleAvatarChange}
             style={{ display: 'none' }}
             id="avatar-upload"
@@ -249,6 +285,12 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
           >
             Cambiar foto
           </label>
+        )}
+
+        {avatarError && (
+          <p role="alert" style={messageStyle(true)}>
+            {avatarError}
+          </p>
         )}
       </div>
 
@@ -306,11 +348,18 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
           <h4 style={{ marginBottom: '5px', fontSize: '14px', color: '#333' }}>
             Autenticación de Dos Factores
           </h4>
-          <p style={{ fontSize: '12px', color: '#666' }}>{has2FA ? 'Activada' : 'Desactivada'}</p>
+          <p style={{ fontSize: '12px', color: '#666' }}>
+            {!DEMO_MODE
+              ? 'No disponible todavía: requiere el servidor'
+              : has2FA
+                ? 'Activada (demo: no protege la cuenta)'
+                : 'Desactivada'}
+          </p>
         </div>
         <ViabtcStyleButton
           onClick={() => setShowTwoFactorSetup(true)}
           primary={!has2FA}
+          disabled={!DEMO_MODE}
           style={{ padding: '6px 12px', fontSize: '12px' }}
         >
           {has2FA ? 'Reconfigurar' : 'Activar'}
@@ -355,6 +404,15 @@ const UserProfileMenu = ({ user, onClose, onLogout }) => {
       >
         Cambiar Contraseña
       </ViabtcStyleButton>
+
+      {passwordMessage && (
+        <p
+          role={passwordMessage.isError ? 'alert' : 'status'}
+          style={messageStyle(passwordMessage.isError)}
+        >
+          {passwordMessage.text}
+        </p>
+      )}
 
       <h3 style={{ margin: '30px 0 15px', fontSize: '16px', color: '#333' }}>Sesiones</h3>
 

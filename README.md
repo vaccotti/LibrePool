@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://4tsix0yujj.ufs.sh/f/2vMRHqOYUHc0TYRR4v5OC5NA8gnBVpXH1xYGvSUuPebwsFoR" alt="LibrePool" width="120" />
+  <img src="public/logo.png" alt="LibrePool" width="120" />
 </p>
 
 <h1 align="center"><span>Libre</span>Pool</h1>

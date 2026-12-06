@@ -14,8 +14,18 @@ export const MEMPOOL_API_URL = (env.VITE_MEMPOOL_API_URL || 'https://mempool.spa
   '',
 );
 
-// Mientras no exista backend, la app funciona en modo demo.
-export const DEMO_MODE = env.VITE_DEMO_MODE !== 'false';
+// Modo demo: usuarios y datos simulados, mientras no exista backend.
+// Falla cerrado: en un build de producción está APAGADO salvo que se active con
+// VITE_DEMO_MODE=true. En desarrollo y tests está encendido salvo VITE_DEMO_MODE=false.
+// Se usa `import.meta.env.*` directamente para que Vite lo reemplace en el build y el
+// código demo (incluidas sus credenciales) se elimine por completo de producción.
+export const DEMO_MODE =
+  import.meta.env.VITE_DEMO_MODE === 'true' ||
+  (import.meta.env.DEV === true && import.meta.env.VITE_DEMO_MODE !== 'false');
+
+// Mensaje para las funciones que necesitan el servidor y aún no existen.
+export const BACKEND_UNAVAILABLE_MESSAGE =
+  'El inicio de sesión todavía no está disponible: el servidor de LibrePool está en desarrollo.';
 
 export const DEMO_USER = {
   email: 'user@example.com',
@@ -27,8 +37,8 @@ export const DEMO_USER = {
 // Código 2FA aceptado en modo demo (el usuario demo no tiene un secreto TOTP real).
 export const DEMO_2FA_CODE = '123456';
 
-export const LOGO_URL =
-  'https://4tsix0yujj.ufs.sh/f/2vMRHqOYUHc0TYRR4v5OC5NA8gnBVpXH1xYGvSUuPebwsFoR';
+// El logo se sirve desde el propio sitio (public/logo.png), sin depender de terceros.
+export const LOGO_URL = `${env.BASE_URL ?? '/'}logo.png`;
 
 export const LINKS = {
   website: 'https://thehomemining.club',

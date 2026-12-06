@@ -1,5 +1,12 @@
 # Cambios
 
+## [Sin publicar]
+
+### Corregido
+
+- La CI fallaba en Node 20: Vitest 5 y jsdom 31 requieren Node 22 o superior. Se quitó Node 20 de la matriz y se actualizó `engines`.
+- Acciones de GitHub actualizadas a `actions/checkout@v5` y `actions/setup-node@v5` (Node 24).
+
 ## [0.2.0] - 2026-12-06
 
 ### Corregido

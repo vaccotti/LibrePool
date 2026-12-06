@@ -24,7 +24,7 @@ LibrePool es un pool de minería de Bitcoin **SOLO**, sin tasas ni comisiones, p
 
 ## Empezar
 
-Requisitos: [Node.js](https://nodejs.org) 20.19 o superior.
+Requisitos: [Node.js](https://nodejs.org) 22 o superior (22.22.2+, 24.15+ o 26+).
 
 ```bash
 git clone https://github.com/vaccotti/LibrePool.git

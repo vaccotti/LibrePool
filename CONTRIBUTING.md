@@ -10,7 +10,7 @@
 
 ## Preparar el entorno
 
-Necesitas **Node.js 20.19 o superior** (recomendado 22, ver `.nvmrc`).
+Necesitas **Node.js 22.22.2 o superior** (o 24.15+; ver `.nvmrc`).
 
 ```bash
 git clone https://github.com/<tu-usuario>/LibrePool.git
